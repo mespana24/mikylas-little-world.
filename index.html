@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mikyla's Little World ♡</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--blush:#f4a9c0;--baby:#ffe3ec;--cream:#fffaf3;--rose:#b4486b;--ink:#5c3a47}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 Quicksand,sans-serif;color:var(--ink);background:var(--baby) radial-gradient(#fff 3px,transparent 4px) 0 0/34px 34px;overflow-x:hidden}
+h1,h2{font-family:'Great Vibes',cursive;color:var(--rose);font-weight:400;line-height:1.2;text-align:center;margin:.3em 0}
+h1{font-size:clamp(2.6rem,11vw,4.5rem)}h2{font-size:2.6rem}h3{margin:.3em 0}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:10px;background:#fffaf3ee;border-bottom:3px dotted var(--blush);position:sticky;top:0;z-index:2}
+a,button{color:var(--rose);font:600 .9rem Quicksand,sans-serif}
+nav a,button{text-decoration:none;padding:8px 14px;border-radius:30px;border:1px solid var(--blush);background:#fff;cursor:pointer;transition:.2s}
+nav a:hover,nav a.on,button:hover,button.main{background:var(--blush);color:#4a1c2c}
+main{max-width:960px;margin:auto;padding:16px}
+.card{background:var(--cream);border:1px solid var(--blush);border-radius:24px;padding:20px;margin:14px 0;box-shadow:0 8px 24px #b4486b22;overflow-wrap:anywhere}
+.center{text-align:center}
+.avatar{width:170px;height:170px;border-radius:50%;object-fit:cover;border:6px solid #fff;outline:3px dashed var(--blush);background:var(--blush)}
+.bow{font-size:3rem;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:18px}
+.polaroid{background:#fff;padding:10px 10px 14px;box-shadow:0 6px 18px #b4486b33;transform:rotate(-1.5deg);position:relative;text-align:center}
+.polaroid:nth-child(even){transform:rotate(1.5deg)}
+.polaroid::before{content:"🎀";position:absolute;top:-16px;left:calc(50% - 12px);z-index:1}
+img,video{max-width:100%}
+.polaroid img,.polaroid video{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+input,textarea,select{width:100%;padding:10px;margin:4px 0 10px;border:1px solid var(--blush);border-radius:14px;font:16px Quicksand,sans-serif;color:var(--ink);background:#fff}
+input[type=checkbox]{width:auto;margin-right:8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+dialog{border:8px solid #fff;border-radius:18px;background:var(--cream);max-width:min(94vw,800px)}
+dialog img{max-height:70vh;display:block;margin:auto}
+dialog::backdrop{background:#4a1c2ccc}
+.public img,.public video{-webkit-user-drag:none;-webkit-touch-callout:none;user-select:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+body{background-color:#ffe3ec;background-image:radial-gradient(#fff 3px,transparent 4px),linear-gradient(160deg,#ffe3ec,#eee3ff,#fff3f7);background-size:34px 34px,100% 100%;background-attachment:fixed}
+#intro{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;padding:24px;text-align:center;background:linear-gradient(160deg,#ffd6e5,#e9dcff,#fffaf3);transition:opacity .8s}
+#intro.gone{opacity:0;pointer-events:none}#intro .bow{font-size:5rem;animation:sway 2s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-8deg)}to{transform:rotate(8deg) scale(1.1)}}
+.fall{position:fixed;top:-40px;z-index:10;pointer-events:none;animation:fall linear infinite;opacity:.7}
+@keyframes fall{to{transform:translate(40px,110vh) rotate(300deg)}}
+.reveal{opacity:0;transform:translateY(24px)}.shown{opacity:1;transform:none;transition:.6s}
+.shots{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory}.shots>*{flex:0 0 85%;max-height:420px;object-fit:cover;scroll-snap-align:center;border:6px solid #fff;border-radius:6px}
+.shots>:only-child{flex-basis:100%}
+#player{display:none;position:sticky;bottom:0;z-index:3;background:#fffaf3;border-top:2px solid var(--blush);padding:8px;text-align:center}
+#player input{width:40%;margin:0;accent-color:var(--rose)}
+.song{display:flex;gap:12px;align-items:center}.song img,.song>span{width:64px;height:64px;border-radius:14px;object-fit:cover;font-size:2.4rem}.song div{flex:1}
+.bar{height:12px;border-radius:9px;background:linear-gradient(90deg,var(--blush),#c9b2f5)}
+@media(max-width:700px){nav{position:fixed;top:auto;bottom:0;left:0;right:0;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding-bottom:calc(10px + env(safe-area-inset-bottom))}nav a,nav button{white-space:nowrap;padding:11px 16px}body{padding-bottom:76px}#player{bottom:70px}}
+@media(prefers-reduced-motion:reduce){.fall{display:none}.reveal{opacity:1;transform:none}#intro .bow{animation:none}}
+.tracks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,200px),1fr));gap:12px}
+.track{margin:0;padding:10px;text-align:center}.track>img,.track>span{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px;font-size:4rem}
+.track p{margin:4px 0;font-size:.85rem}button:disabled{opacity:.5;cursor:default}iframe{width:min(80vw,600px);height:352px;border:0}
+#player{position:fixed;top:auto;right:14px;bottom:14px;width:min(420px,calc(100% - 16px));border:2px solid var(--blush);border-radius:22px;box-shadow:0 8px 24px #b4486b44;padding:8px 10px}
+.mini{display:flex;align-items:center;gap:5px}.mini button{padding:7px 9px;flex:none}#art{flex:none;width:44px;height:44px;font-size:2rem;line-height:44px}#art img{width:44px;height:44px;border-radius:12px;object-fit:cover}
+#meta{flex:1;min-width:0;text-align:left;line-height:1.3}#meta>*{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:.85rem}
+.mini #seek{flex:1;min-width:0}.mini #vol{width:22%}body{padding-bottom:130px}
+@media(max-width:700px){#player{right:8px;bottom:calc(70px + env(safe-area-inset-bottom))}body{padding-bottom:200px}}
+.movie{margin:0;padding:10px;text-align:center;transition:transform .25s}.movie:hover{transform:translateY(-6px) rotate(-1deg)}.movie p{font-size:.85rem;display:-webkit-box;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.movie>img,.movie>span{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:16px;font-size:4rem}
+.screen{display:block;width:min(84vw,720px);height:auto;aspect-ratio:16/9;border:0}dialog[open]{animation:pop .3s}@keyframes pop{from{opacity:0;transform:scale(.92)}}
+#player{display:none!important}
+@media(max-width:700px){
+body:not(.public) main{padding:10px}
+body:not(.public) .card{padding:14px;border-radius:18px}
+body:not(.public) h2{font-size:2rem}
+body:not(.public) button,body:not(.public) nav a{min-height:44px}
+body:not(.public) .row>button{flex:1 1 40%}
+body:not(.public) input[type=file]{font-size:14px;padding:8px}
+body:not(.public) .card video,body:not(.public) .card img{max-width:100%;height:auto}
+}
+</style>
+</head>
+<body>
+<nav id="nav"></nav>
+<main id="app"><p class="center">Opening my little world… ♡</p></main>
+<div id="player"><div class="mini"><span id="art">🎀</span><div id="meta"><b id="now">Loading music…</b><small id="by"></small></div><button data-step="-1" aria-label="Previous song">⏮</button><button id="pp" data-play="" aria-label="Play or pause">▶</button><button data-step="1" aria-label="Next song">⏭</button><button id="mute" data-mute aria-label="Mute">🔊</button></div>
+<div class="mini"><small id="time">0:00</small><input id="seek" type="range" value="0" aria-label="Progress"><input id="vol" type="range" max="1" step=".05" value="1" aria-label="Volume"></div><audio id="au" preload="none"></audio></div>
+<dialog id="box"></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="/config.js"></script>
+<script>
+const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY), $=s=>document.querySelector(s);
+const isAdmin=location.pathname.startsWith('/admin');
+if(isAdmin)document.head.insertAdjacentHTML('beforeend','<meta name="robots" content="noindex,nofollow">');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let S={}, items=[], urls={}, tab='overview', editing=null;
+const check=r=>{if(r.error)throw r.error;return r.data};
+// sample songs that must never show on the public site
+const SAMPLE_SONGS=['Moonlit Teacup','Cherry Blossom Walk','Sunday Polaroids','Vanilla Daydream','Ribbons in June','Strawberry Skies','Lavender Letters','Butterfly Diary'];
+
+async function load(){
+  S=check(await db.from('settings').select('data').single()).data;
+  let q=db.from('items').select('*').order('date',{ascending:false});
+  if(!isAdmin) q=q.eq('published',true);
+  items=check(await q);
+  if(!isAdmin) items=items.filter(i=>!(i.type==='music'&&SAMPLE_SONGS.includes(i.title)));
+  const paths=[S.avatar,...items.flatMap(i=>[i.path,i.thumb,...(i.files||[])])].filter(p=>p&&!p.startsWith('data:'));
+  urls={};
+  items.forEach(i=>{if(i.thumb?.startsWith('data:'))urls[i.thumb]=i.thumb});
+  if(paths.length) check(await db.storage.from('media').createSignedUrls(paths,21600)).forEach(u=>urls[u.path]=u.signedUrl);
+}
+const of=t=>items.filter(i=>i.type===t);
+const avatar=()=>S.avatar?`<img class="avatar" alt="Profile picture" src="${urls[S.avatar]}">`:'<div class="bow">🎀</div>';
+const media=i=>i.type==='video'
+  ?`<video controls playsinline preload="none" controlslist="nodownload" poster="${urls[i.thumb]||''}" src="${urls[i.path]}"></video>`
+  :i.path?`<img loading="lazy" src="${urls[i.path]}" alt="${esc(i.title)}" data-zoom="${i.id}">`:'';
+const tile=i=>`<figure class="polaroid" style="margin:0">${media(i)}<h3>${esc(i.title)}</h3><small>${esc(i.date)}</small>${i.type==='video'?`<p>${esc(i.body)}</p>`:''}</figure>`;
+const empty='<p class="card center">Nothing here yet. Come back soon ♡</p>';
+const grid=a=>a.length?`<div class="grid">${a.map(tile).join('')}</div>`:empty;
+
+const shots=i=>i.files?.length?`<div class="shots">${i.files.map(f=>/\.(mp4|webm|quicktime|mov|m4v)$/.test(f)?`<video controls playsinline preload="metadata" src="${urls[f]}"></video>`:`<img loading="lazy" src="${urls[f]}" alt="">`).join('')}</div>`:'';
+const posts=()=>of('post').sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0)||((b.date||'')+(b.created_at||'')).localeCompare((a.date||'')+(a.created_at||'')));
+const post=i=>`<article class="card"><small>${i.pinned?'📌 ':''}🎀 ${esc(i.date)} ${i.created_at?new Date(i.created_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):''}</small><h3>${esc(i.title)}</h3>${shots(i)}<p style="white-space:pre-line">${esc(i.body)}</p></article>`;
+const embed=l=>{let u;try{u=new URL(l)}catch{return ''}if(u.protocol!=='https:')return '';const h=u.hostname.replace(/^(www|m|music)\./,''),p=u.pathname;let m;
+  if(h==='youtu.be'||h==='youtube.com'){const id=h==='youtu.be'?p.slice(1):u.searchParams.get('v')||p.match(/^\/(?:embed|shorts|live)\/([\w-]+)/)?.[1];return /^[\w-]{11}$/.test(id)?'https://www.youtube-nocookie.com/embed/'+id:''}
+  if(h==='vimeo.com'&&(m=p.match(/^\/(\d+)/)))return 'https://player.vimeo.com/video/'+m[1];
+  if(h==='dailymotion.com'&&(m=p.match(/^\/video\/(\w+)/))||h==='dai.ly'&&(m=p.match(/^\/(\w+)/)))return 'https://www.dailymotion.com/embed/video/'+m[1];
+  if(h==='open.spotify.com'&&(m=p.match(/(track|album|playlist)\/(\w+)/)))return `https://open.spotify.com/embed/${m[1]}/${m[2]}`;return ''};
+const movie=i=>`<div class="card movie">${i.thumb?`<img loading="lazy" src="${urls[i.thumb]}" alt="Poster of ${esc(i.title)}">`:'<span>🎬</span>'}<h3>${esc(i.title)}</h3><small>${esc([i.category,i.year].filter(Boolean).join(', '))}</small><p>${esc(i.body)}</p><button class="main" data-watch="${i.id}">▶ Watch</button></div>`;
+const movies=a=>`<div class="tracks">${a.map(movie).join('')}</div>`;
+let resume=false;
+function watch(i,url,label){const box=$('#box'),e=embed(url),safe=url?.startsWith('https://');if(!au.paused){resume=true;au.pause()}
+  const screen=e?`<iframe class="screen" src="${e}" title="${esc(i.title)}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`:safe&&/\.(mp4|webm)(\?|$)/i.test(url)?`<video class="screen" controls playsinline src="${esc(url)}"></video>`:'<p class="center">This video can\'t be played here.</p>';
+  box.innerHTML=`<h2>${esc(i.title)}</h2>${label?screen:''}<p class="center"><small>${esc([i.category,i.year].filter(Boolean).join(', '))}</small><br>${esc(i.body)}</p><div class="row">${i.note&&url!==i.note?`<button data-trailer="${i.id}">Watch trailer</button>`:''}${url===i.note&&i.link?`<button data-watch="${i.id}">Back to video</button>`:''}${safe?`<a href="${esc(url)}" target="_blank" rel="noopener">Not playing? Watch on the original site</a>`:''}<form method="dialog"><button>Close</button></form></div>`;
+  box.onclose=()=>{if(box.open)return;box.innerHTML='';if(resume){resume=false;start()}};if(!box.open)box.showModal()}
+const playable=i=>!!(i.path||/^https:\/\/[^?]+\.(mp3|m4a|wav)(\?|$)/i.test(i.link));
+const song=i=>`<div class="card track">${i.thumb?`<img src="${urls[i.thumb]}" alt="Cover of ${esc(i.title)}">`:'<span>🎵</span>'}<h3>${esc(i.title)}</h3><p><b>${esc(i.body)}</b></p><p><small>${esc(i.category)}${i.date?'<br>Released '+esc(i.date):''}</small></p><p>${esc(i.note)}</p>${playable(i)?`<button class="main" data-play="${i.id}">▶ Play</button>`:embed(i.link)?`<button class="main" data-embed="${i.id}">▶ Open player</button>`:i.link?.startsWith('https://')?`<a href="${esc(i.link)}" target="_blank" rel="noopener">Listen on its site</a>`:'<button disabled>▶ Audio coming soon</button>'}</div>`;
+const lists=a=>[...new Set(a.map(i=>i.category||"Mikyla's Favorites ♡"))].map(n=>`<h2>${esc(n)}</h2><div class="tracks">${a.filter(i=>(i.category||"Mikyla's Favorites ♡")===n).map(song).join('')}</div>`).join('');
+const section=(title,link,html)=>html?`<h2>${title}</h2>${html}<p class="center"><a href="#${link}">See all ♡</a></p>`:'';
+const intro="Hi! I'm Mikyla España. Welcome to my little corner of the internet! This is where I share pieces of my life, everyday adventures, favorite things, beautiful memories, music, and everything that makes me happy. A little space filled with memories, dreams, and everything I love. ♡";
+const home=()=>section('Latest Daily Updates','daily',posts().slice(0,2).map(post).join(''))+section('Featured Pictures','gallery',of('photo').length?grid(of('photo').slice(0,4)):'')+section('Featured Videos','videos',of('video').length?grid(of('video').slice(0,2)):'')+section('Movies &amp; Series','movies',of('movie').length?movies(of('movie').slice(0,4)):'')+section('Recent Memories','memories',of('memory').length?grid(of('memory').slice(0,3)):'');
+const pages={
+movies:()=>'<h2>Favorite Movies &amp; Series 🎬</h2>'+(of('movie').length?movies(of('movie')):empty),
+daily:()=>'<h2>My Daily Life ♡</h2>'+(posts().map(post).join('')||empty),
+home:()=>`<div class="card center"><div>🎀 ✿ ♡ ✿ 🎀</div><h1>${esc(S.title||"Mikyla's Little World ♡")}</h1>${avatar()}<h2>${esc(S.welcome||'Welcome to My Little World!')}</h2><h3>Mikyla España</h3><p>${esc(S.intro||intro)}</p><div class="bow">🌸</div></div>`+home(),
+about:()=>`<h2>About Me ♡</h2><div class="card center">${avatar()}<p><b>Full name:</b> ${esc(S.fullName||'Mikyla España')}<br><b>Birthday:</b> ${esc(S.birthday||'October 29, 2006')}<br><b>Course:</b> ${esc(S.course||'Bachelor of Science in Information Technology')}<br><b>Year level:</b> ${esc(S.year||'3rd Year')}</p>${[['Age',Math.floor((Date.now()-new Date(S.birthday||'October 29, 2006'))/31557600000)||''],['Interests',S.interests],['Favorite color',S.color],['Favorite music',S.music],['Favorite movies and series',S.movies]].filter(x=>x[1]).map(x=>`<p><b>${x[0]}:</b> ${esc(x[1])}</p>`).join('')}<h3>Hobbies and interests</h3><p>${esc(S.hobbies||'Coming soon ♡')}</p><h3>A little about me</h3><p>${esc(S.about||'Coming soon ♡')}</p></div>`,
+gallery:()=>{const p=of('photo'),a=[...new Set(p.map(i=>i.category||'Little moments'))];return '<h2>My Gallery 🎀</h2>'+(p.length?a.map(n=>`<h2>${esc(n)}</h2>${grid(p.filter(i=>(i.category||'Little moments')===n))}`).join(''):empty)},
+videos:()=>{const v=of('video');return '<h2>My Videos ♡</h2>'+([...new Set(v.map(i=>i.category))].map(c=>(c?`<h2>${esc(c)}</h2>`:'')+grid(v.filter(i=>i.category===c))).join('')||empty)},
+memories:()=>'<h2>My Memories ✿</h2>'+(of('memory').reverse().map(i=>`<article class="card center">${i.path?`<div class="polaroid" style="max-width:360px;margin:auto">${media(i)}</div>`:''}<h3>${esc(i.title)}</h3><small>${esc(i.date)}</small><p style="white-space:pre-line">${esc(i.body)}</p></article>`).join('')||empty),
+favorites:()=>'<h2>My Favorites ♡</h2><div class="grid">'+cats.map(c=>`<div class="card"><h3>${c}</h3>${of('favorite').filter(i=>i.category===c).map(i=>`<p>♡ <b>${esc(i.title)}</b><br>${esc(i.body)}</p>`).join('')||'<p>Coming soon</p>'}${c==='Movies and Series'?'<a href="#movies">Watch my picks ♡</a>':''}</div>`).join('')+'</div>'
+};
+const cats=['Songs','Artists','Movies and Series','Food','Quotes','Places'];
+
+const links=(a,cur)=>a.map(([k,n])=>`<a href="#${k}" class="${k===cur?'on':''}">${n}</a>`).join('');
+function render(){
+  if(isAdmin) return admin();
+  const hs=location.hash.slice(1),p=hs!=='music'&&pages[hs]?hs:'home';
+  $('#nav').innerHTML=links([['home','Home'],['daily','Daily Life'],['movies','Movies'],['about','About Me'],['gallery','Gallery'],['videos','Videos'],['memories','Memories'],['favorites','Favorites']],p);
+  $('#app').innerHTML=pages[p]()+'<p class="center"><small>This site counts anonymous visits (pages, device type, referring site) using a random ID in your browser. No names or accounts.</small></p>';
+  ready();
+  const io=new IntersectionObserver(a=>a.forEach(e=>e.isIntersecting&&e.target.classList.add('shown')));
+  document.querySelectorAll('.card,.polaroid').forEach(e=>{e.classList.add('reveal');io.observe(e)});
+  if(p!==seen){seen=p;track(p)}
+}
+
+const rid=(store,k)=>{try{let v=window[store].getItem(k);if(!v){v=crypto.randomUUID();window[store].setItem(k,v)}return v}catch{return 'unknown'}};
+let seen='', current=null;
+function track(page){const u=navigator.userAgent;let ref='';try{ref=new URL(document.referrer).hostname}catch{}
+  db.from('visits').insert({visitor:rid('localStorage','vid'),session:rid('sessionStorage','sid'),page:page.slice(0,120),device:/iPhone|iPad/.test(u)?'iPhone/iPad':/Android/.test(u)?'Android':'Desktop',ref:ref===location.hostname?'':ref.slice(0,100)}).then(()=>{},()=>{})}
+const au=$('#au'), past=[];
+const pool=()=>of('music').filter(playable);
+const pick=()=>{const all=pool(), m=all.length>1?all.filter(x=>x.id!==current):all;return m[Math.floor(Math.random()*m.length)]};
+function show(i){$('#now').textContent=i?i.title:'No songs yet. Music is coming soon ♡';$('#by').textContent=i?i.body:'';$('#art').innerHTML=i?.thumb?`<img src="${urls[i.thumb]}" alt="Album cover">`:'🎀';
+  document.querySelectorAll('#player button:not([data-mute]),#seek').forEach(b=>b.disabled=!i)}
+const start=()=>au.play()?.catch(()=>{});
+function cue(i){current=i.id;au.src=i.path?urls[i.path]:i.link;show(i)}
+function play(id){const i=id?pool().find(x=>x.id===id):pool().find(x=>x.id===current)||pick();if(!i)return;
+  if(i.id!==current){if(current)past.push(current);cue(i);start();track('song: '+i.title)}else au.paused?start():au.pause()}
+function step(n){let i;if(n<0){while(past.length&&!i){const id=past.pop();i=pool().find(x=>x.id===id)}if(!i){au.currentTime=0;return}}
+  else{i=pick();if(!i)return;if(current)past.push(current)}cue(i);start();track('song: '+i.title)}
+// picks this visitor's song ahead of time, so the Enter click can start it at once
+function ready(){const b=$('#intro .main');if(b)b.disabled=false}
+const mmss=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+const tabs_=window.BroadcastChannel?new BroadcastChannel('mikyla-music'):null;
+if(tabs_)tabs_.onmessage=()=>au.pause();
+let failed=0;
+au.onplay=()=>{failed=0;$('#pp').textContent='⏸';tabs_?.postMessage(1)};au.onpause=()=>$('#pp').textContent='▶';
+au.onended=()=>step(1);au.onerror=()=>{if(au.getAttribute('src')&&++failed<pool().length)step(1)};
+au.ontimeupdate=()=>{$('#time').textContent=mmss(au.currentTime);$('#seek').value=au.currentTime/au.duration*100||0};
+$('#seek').oninput=e=>au.currentTime=e.target.value/100*au.duration;$('#vol').oninput=e=>au.volume=e.target.value;
+// music pauses while a video is playing
+let musicWas=false;
+document.addEventListener('play',e=>{if(e.target.tagName==='VIDEO'&&!au.paused){musicWas=true;au.pause()}},true);
+document.addEventListener('ended',e=>{if(e.target.tagName==='VIDEO'&&musicWas){musicWas=false;start()}},true);
+async function analytics(){
+  const res=await db.from('visits').select('*',{count:'exact'}).order('at',{ascending:false}).limit(1000), v=check(res);
+  const top=(title,key,sorter)=>{const m={};v.forEach(x=>{const k=key(x);if(k)m[k]=(m[k]||0)+1});const a=sorter?Object.entries(m).sort(sorter).slice(0,14):Object.entries(m).sort((x,y)=>y[1]-x[1]).slice(0,8),mx=Math.max(1,...a.map(z=>z[1]));return `<div class="card"><h3>${title}</h3>${a.map(([k,n])=>`<small>${esc(k)}: ${n}</small><div class="bar" style="width:${n/mx*100}%"></div>`).join('')||'No data yet'}</div>`};
+  return `<h2>Visitor Analytics</h2><div class="grid"><div class="card center"><h2>${res.count||0}</h2>Page and content views</div><div class="card center"><h2>${new Set(v.map(x=>x.session)).size}</h2>Visits</div><div class="card center"><h2>${new Set(v.map(x=>x.visitor)).size}</h2>Estimated unique visitors</div></div><p class="center"><small>Breakdowns use the latest 1,000 views.</small></p>`
+  +top('Daily views (latest days)',x=>new Date(x.at).toLocaleDateString('en-CA'),(x,y)=>y[0].localeCompare(x[0]))+top('Monthly views',x=>new Date(x.at).toLocaleDateString('en-CA').slice(0,7),(x,y)=>y[0].localeCompare(x[0]))+top('Most visited pages',x=>x.page.includes(':')?'':x.page)+top('Most viewed content',x=>x.page.includes(':')?x.page:'')+top('Devices',x=>x.device)+top('Referring sites',x=>x.ref)
+  +`<div class="card"><h3>Recent visits</h3>${v.slice(0,15).map(x=>`<small>${new Date(x.at).toLocaleString()}, ${esc(x.page)}, ${esc(x.device)}</small><br>`).join('')}</div>`;
+}
+
+/* ---------- admin ---------- */
+const field=(name,label,val='',type='text')=>`<label>${label}${type==='area'?`<textarea name="${name}" rows="3">${esc(val)}</textarea>`:`<input name="${name}" type="${type}" value="${esc(val)}">`}</label>`;
+const today=()=>new Date().toLocaleDateString('en-CA');
+function form(type){
+  const e=editing||{}, fav=type==='favorite', multi=type==='photo'&&!editing;
+  const file=fav?'':type==='movie'?`<label>Poster image<input type="file" name="cover" accept="image/jpeg,image/png,image/webp"></label><div id="preview" class="grid"></div>`:type==='post'?`<label>Photos or short videos (50 MB each)${editing?', choosing new ones replaces the old':''}<input type="file" name="file" multiple accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime"></label><div id="preview" class="grid"></div>`:type==='music'?`<label>Audio file you have permission to use (MP3, M4A, WAV)<input type="file" name="file" accept="audio/mpeg,audio/mp4,audio/x-m4a,audio/wav"></label><div id="preview"></div><label>Album cover<input type="file" name="cover" accept="image/jpeg,image/png,image/webp"></label>`:`<label>${editing?'Replace file (optional)':multi?'Choose photos':type==='video'?'Choose a video (max 50 MB)':'Choose a photo (optional)'}<input type="file" name="file" accept="${type==='video'?'video/mp4,video/webm,video/quicktime':'image/jpeg,image/png,image/webp,image/gif'}" ${multi?'multiple':''} ${!editing&&type!=='memory'?'required':''}></label><div id="preview" class="grid"></div>`;
+  return `<form class="card" id="itemForm" data-type="${type}"><h3>${editing?'Edit':'Add'} ${type}</h3>${file}
+  ${fav?`<label>Category<select name="category">${cats.map(c=>`<option ${c===e.category?'selected':''}>${c}</option>`).join('')}</select></label>`:''}
+  ${field('title',type==='photo'?'Caption':'Title',e.title)}${field('body',type==='music'?'Artist':type==='movie'?'Description':type==='memory'||type==='post'?'Story':'Description',e.body,type==='music'?'text':'area')}
+  ${type==='photo'?field('category','Album',e.category):type==='video'?field('category','Category',e.category):type==='music'?field('category','Playlist',e.category||"Mikyla's Favorites ♡"):''}${type==='music'?field('note','Description or caption',e.note,'area')+field('link','Music link (Spotify, YouTube or direct MP3). Used when no audio file is uploaded',e.link,'url')+field('date','Release date (leave blank if unknown)',e.date,'date'):''}${type==='movie'?field('category','Genre',e.category)+field('year','Release year',e.year||'','number')+field('link','Video URL (https)',e.link,'url')+field('note','Trailer URL (optional)',e.note,'url'):''}${type==='post'?`<label><input type="checkbox" name="pinned" ${e.pinned?'checked':''}>Pin this post</label>`:''}${fav||type==='music'||type==='movie'?'':field('date','Date',e.date||today(),'date')}
+  <label><input type="checkbox" name="published" ${e.published?'checked':''}>Publish (visitors can see it)</label>
+  <div class="row"><button class="main">Save</button>${editing?'<button type="button" data-cancel>Cancel</button>':''}</div></form>`;
+}
+const list=type=>of(type).map(i=>`<div class="card">${type==='music'||type==='movie'?(i.thumb?`<img src="${urls[i.thumb]}" alt="" width="90">`:''):i.path?`<div style="max-width:200px">${media(i)}</div>`:''}<b>${esc(i.title||'Untitled')}</b> <small>${esc(i.category)} ${i.published?'Published':'Hidden'}</small><div class="row"><button data-edit="${i.id}">Edit</button><button data-pub="${i.id}">${i.published?'Unpublish':'Publish'}</button><button data-del="${i.id}">Delete</button></div></div>`).join('')||empty;
+
+const fail=e=>$('#app').innerHTML=`<p class="card center">Could not load: ${esc(e.message)}</p>`;
+async function admin(){
+  document.body.classList.remove('public');
+  const {data:{session}}=await db.auth.getSession();
+  if(!session){$('#nav').innerHTML='';$('#app').innerHTML=`<form class="card" id="login" style="max-width:380px;margin:40px auto"><h2>Admin ♡</h2><label>Email<input name="email" type="email" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label><button class="main">Log in</button></form>`;return}
+  if(!check(await db.rpc('is_admin'))){await db.auth.signOut();alert('This account is not the owner.');return admin()}
+  await load();
+  const tabs=[['overview','Overview'],['photo','Upload Photos'],['video','Upload Videos'],['manage','Manage Gallery'],['post','Daily Life'],['music','Music'],['movie','Movies & Series'],['analytics','Analytics'],['memory','Memories'],['favorite','Favorites'],['about','About Me'],['settings','Settings']];
+  $('#nav').innerHTML=links(tabs,tab)+'<button data-logout>Logout</button>';
+  let h;
+  if(tab==='overview') h='<h2>My Dashboard 🎀</h2><div class="grid">'+[['photo','Photos'],['video','Videos'],['memory','Memories'],['favorite','Favorites'],['post','Daily posts'],['music','Songs'],['movie','Movies and series']].map(([t,n])=>`<div class="card center"><h2>${of(t).length}</h2><p>Total ${n}</p><a href="#${t}">Add or manage ${n.toLowerCase()}</a></div>`).join('')+`<div class="card center"><h2>${(await db.from('visits').select('id',{count:'exact',head:true})).count||0}</h2><p>Website views</p><a href="#analytics">See analytics</a></div>`+'</div><p class="center"><a href="/" target="_blank">View my website</a></p>';
+  else if(tab==='about'||tab==='settings'){
+    const f=tab==='about'?[['fullName','Full name','Mikyla España'],['birthday','Birthday','October 29, 2006'],['course','Course','Bachelor of Science in Information Technology'],['year','Year level','3rd Year'],['hobbies','Hobbies and interests','','area'],['about','Personal introduction','','area'],['interests','Interests',''],['color','Favorite color',''],['music','Favorite music',''],['movies','Favorite movies and series','']]:[['title','Website title',"Mikyla's Little World ♡"],['welcome','Welcome message','Welcome to My Little World!'],['intro','Home introduction',intro,'area']];
+    h=`<form class="card" id="profile">${f.map(([k,n,d,t])=>field(k,n,S[k]??d,t)).join('')}${tab==='about'?'<label>Profile picture<input type="file" name="avatar" accept="image/jpeg,image/png,image/webp"></label>':''}<button class="main">Save changes</button></form>`;
+  } else if(tab==='analytics') h=await analytics();
+  else if(tab==='manage') h='<h2>Manage Gallery</h2>'+(editing?form(editing.type):'')+'<h3>Photos</h3>'+list('photo')+'<h3>Videos</h3>'+list('video');
+  else if(tab==='photo'||tab==='video') h=form(tab)+'<p class="center"><a href="#manage">Edit or delete uploads in Manage Gallery</a></p>';
+  else h=form(tab)+list(tab);
+  $('#app').innerHTML='<div class="row"><button data-logout>Logout</button></div>'+h;
+}
+
+// shrink large photos before upload
+async function shrink(f){
+  if(f.type==='image/gif')return f;
+  const b=await createImageBitmap(f), k=Math.min(1,1800/Math.max(b.width,b.height)), c=document.createElement('canvas');
+  c.width=b.width*k;c.height=b.height*k;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(b,0,0,c.width,c.height);
+  return new Promise(r=>c.toBlob(r,'image/jpeg',.85));
+}
+// grab a video frame; resolves null if the browser cannot decode it
+const poster=f=>new Promise(res=>{const v=document.createElement('video');v.muted=v.playsInline=true;v.preload='auto';v.src=URL.createObjectURL(f);
+  v.onloadeddata=()=>v.currentTime=Math.min(1,v.duration/2);
+  v.onseeked=()=>{const c=document.createElement('canvas');c.width=640;c.height=640*v.videoHeight/v.videoWidth;c.getContext('2d').drawImage(v,0,0,c.width,c.height);c.toBlob(res,'image/jpeg',.8)};
+  v.onerror=()=>res(null);setTimeout(()=>res(null),8000)});
+async function put(blob){
+  if(blob.size>52428800)throw new Error('File is over 50 MB.');
+  const ext=((blob.name||'').split('.').pop()||blob.type.split('/')[1]||'bin').toLowerCase().replace(/[^a-z0-9]/g,'')||'bin';
+  const types={mp3:'audio/mpeg',m4a:'audio/mp4',wav:'audio/wav',mov:'video/quicktime',mp4:'video/mp4',webm:'video/webm',jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',gif:'image/gif'};
+  const path=crypto.randomUUID()+'.'+ext;
+  check(await db.storage.from('media').upload(path,blob,{contentType:blob.type||types[ext]||'application/octet-stream'}));
+  return path;
+}
+async function saveBundle(type,row,files,d){
+  if(type==='post'){row.pinned=d.has('pinned');if(files.length){row.files=[];for(const f of files)row.files.push(await put(f.type.startsWith('video')?f:await shrink(f)))}}
+  else if(type==='movie'){row.date=null;row.year=+d.get('year')||null;row.link=(d.get('link')||'').trim();row.note=(d.get('note')||'').trim();if([row.link,row.note].some(l=>l&&!l.startsWith('https://')))throw new Error('Video links must start with https://');const c=d.get('cover');if(c?.size)row.thumb=await put(await shrink(c))}
+  else{row.date=d.get('date')||null;row.note=d.get('note')||'';row.link=(d.get('link')||'').trim();if(row.link&&!row.link.startsWith('https://'))throw new Error('The music link must start with https://');const c=d.get('cover');if(files[0])row.path=await put(files[0]);if(c?.size)row.thumb=await put(await shrink(c))}
+  check(await (editing?db.from('items').update(row).eq('id',editing.id):db.from('items').insert(row)));
+  if(editing)await drop([...(row.files?editing.files||[]:[]),row.path&&editing.path,row.thumb&&editing.thumb]);
+}
+const drop=async p=>{p=p.filter(x=>x&&!x.startsWith('data:'));if(p.length)check(await db.storage.from('media').remove(p))};
+
+document.addEventListener('change',e=>{
+  if(!['file','cover'].includes(e.target.name))return;
+  $('#preview').innerHTML=[...e.target.files].map((f,n)=>{const u=URL.createObjectURL(f);return f.type.startsWith('audio')?`<audio controls src="${u}"></audio>`:f.type.startsWith('video')?`<video controls playsinline src="${u}"></video>`:`<div><img src="${u}">${e.target.form.dataset.type==='photo'&&e.target.multiple?`<input name="cap${n}" placeholder="Caption for this photo">`:''}</div>`}).join('');
+});
+document.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const f=e.target, d=new FormData(f), btn=f.querySelector('.main'); btn.disabled=true; btn.textContent='Saving…';
+  try{
+    if(f.id==='login'){check(await db.auth.signInWithPassword({email:d.get('email'),password:d.get('password')}))}
+    else if(f.id==='profile'){
+      const a=d.get('avatar'); d.delete('avatar');
+      const next={...S,...Object.fromEntries(d)}, old=S.avatar;
+      if(a?.size) next.avatar=await put(await shrink(a));
+      check(await db.from('settings').update({data:next}).eq('id',1));
+      if(a?.size) await drop([old]);
+      alert('Saved ♡');
+    } else {
+      const type=f.dataset.type, files=d.getAll('file').filter(x=>x.size);
+      const base={type,title:d.get('title'),body:d.get('body'),category:d.get('category')||'',date:d.get('date')||today(),published:d.has('published')};
+      const bundle=type==='post'||type==='music'||type==='movie';
+      if(bundle) await saveBundle(type,base,files,d);
+      else for(const [n,file] of (files.length?files:[null]).entries()){
+        const row={...base,title:d.get('cap'+n)||base.title};
+        if(file){
+          row.path=await put(type==='video'?file:await shrink(file));
+          if(type==='video'){const p=await poster(file);row.thumb=p?await put(p):null}
+        }
+        check(await (editing?db.from('items').update(row).eq('id',editing.id):db.from('items').insert(row)));
+        if(editing&&file) await drop([editing.path,editing.thumb]);
+      }
+      editing=null;
+      alert('Saved ♡');
+    }
+    await admin();
+  }catch(err){alert((f.id==='login'?'Could not log in: ':'Could not save: ')+err.message);btn.disabled=false;btn.textContent='Try again'}
+});
+document.addEventListener('click',async e=>{
+  const t=e.target, d=t.dataset, find=id=>items.find(i=>i.id===id);
+  try{
+    if('play' in d)play(d.play);
+    if('mute' in d){au.muted=!au.muted;$('#mute').textContent=au.muted?'🔇':'🔊'}
+    if(d.embed){const i=find(d.embed);watch(i,i.link,true);track('song: '+i.title)}
+    if(d.watch){const i=find(d.watch);watch(i,i.link,true);track('movie: '+i.title)}
+    if(d.trailer){const i=find(d.trailer);watch(i,i.note,true)}
+    if(d.step)step(+d.step);
+    if(d.zoom&&!isAdmin){const i=find(d.zoom);track('photo: '+(i.title||i.id));$('#box').innerHTML=`<img src="${urls[i.path]}" alt=""><p class="center"><b>${esc(i.title)}</b><br>${esc(i.body)}<br><small>${esc(i.date)}</small></p><form method="dialog" class="center"><button>Close</button></form>`;$('#box').onsubmit=ev=>ev.stopPropagation();$('#box').showModal();const z=$('#box img');z.onclick=()=>{const big=z.style.maxHeight!=='none';z.style.maxHeight=big?'none':'';z.style.maxWidth=big?'220%':''}}
+    if('logout' in d){await db.auth.signOut();admin()}
+    if('cancel' in d){editing=null;admin()}
+    if(d.edit){editing=find(d.edit);await admin();scrollTo(0,0)}
+    if(d.pub){check(await db.from('items').update({published:!find(d.pub).published}).eq('id',d.pub));admin()}
+    if(d.del&&confirm('Delete this forever?')){const i=find(d.del);check(await db.from('items').delete().eq('id',i.id));await drop([i.path,i.thumb,...(i.files||[])]);admin()}
+  }catch(err){alert(err.message)}
+});
+if(!isAdmin){document.body.classList.add('public');['contextmenu','dragstart'].forEach(n=>document.addEventListener(n,e=>{if(e.target.matches('img,video'))e.preventDefault()}))}
+addEventListener('hashchange',()=>{if($('#box').open)$('#box').close();editing=null;if(isAdmin){tab=location.hash.slice(1)||'overview';admin().catch(fail)}else load().then(render).catch(fail)});
+if(isAdmin)tab=location.hash.slice(1)||'overview';
+if(!isAdmin){
+  ['🌸','♡','🦋','✨','🎀','🌸','✿','♡'].forEach((c,n)=>{const e=document.createElement('span');e.className='fall';e.textContent=c;e.style.cssText=`left:${n*12+3}%;animation-duration:${9+n%4*3}s;animation-delay:-${n*2}s`;document.body.append(e)});
+  const o=document.createElement('div');o.id='intro';o.innerHTML='<div class="bow">🎀</div><h1>Welcome to Mikyla\'s Little World ♡</h1><div class="card"><b>🎀 A Little Reminder!</b><br>Background music will automatically play when you enter my little world. Please adjust your volume and enjoy your stay! ♡</div><button class="main" disabled>Enter My World ♡</button>';document.body.append(o);
+  o.querySelector('button').onclick=()=>{const i=pick();if(i){cue(i);start();track('song: '+i.title)}location.hash='home';o.classList.add('gone');setTimeout(()=>o.remove(),800)}
+}
+// the lightbox close button must not reach the save handler
+$('#box').addEventListener('submit',e=>e.stopPropagation());
+(isAdmin?Promise.resolve():load()).then(render).catch(e=>{const b=$('#intro .main');if(b)b.disabled=false;$('#app').innerHTML=`<p class="card center">Could not load the site. Check config.js and setup.sql. (${esc(e.message)})</p>`});
+</script>
+</body>
+</html>
